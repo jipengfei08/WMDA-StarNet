@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or the SBRC dataset, please cite the accompanying manuscript."
+title: "WMDA-StarNet: A Lightweight StarNet with Wavelet-based Multi-Scale Dual Attention for Efficient Classroom Behavior Recognition"
+type: software
+authors:
+  - family-names: Liu
+    given-names: Jing-Wei
+  - family-names: Ji
+    given-names: Peng-Fei
+  - family-names: Yin
+    given-names: Yi
+  - family-names: Chen
+    given-names: Jia-Ming
+    email: billchen@bjut.edu.cn
+repository-code: "https://github.com/jipengfei08/WMDA-StarNet"
+license: MIT
+version: 1.0.0
+date-released: 2026-08-28
+
