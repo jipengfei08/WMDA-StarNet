@@ -72,7 +72,7 @@ The Student Behavior in Real-Class (SBRC) dataset is included under `datasets/sb
 5. Using Phone
 6. Whispering
 
-The [public SBRC split manifest](datasets/sbrc/splits.csv) contains 3,886 training, 486 validation, and 486 test images. In the class order above, the test counts are 102, 217, 63, 53, 12, and 39 in this CSV and 90, 228, 75, 48, 12, and 33 in the paper's confusion matrix. Read the [SBRC dataset card](datasets/sbrc/DATASET_CARD.md) and [data license](datasets/sbrc/DATA_LICENSE.md) before reuse.
+The [SBRC split manifest](datasets/sbrc/splits.csv) contains 3,886 training, 486 validation, and 486 test images. In the class order above, the test counts are 90, 228, 75, 48, 12, and 33. Read the [SBRC dataset card](datasets/sbrc/DATASET_CARD.md) and [data license](datasets/sbrc/DATA_LICENSE.md) before reuse.
 
 ### SCB-ST-Dataset4
 
@@ -82,9 +82,9 @@ SCB-ST-Dataset4 is a third-party dataset and its images are intentionally not re
 datasets/scb_st_dataset4/
 ```
 
-Follow the [SCB-ST-Dataset4 setup instructions](datasets/scb_st_dataset4/README.md) to use the [public split manifest](splits/scb_st_dataset4_seed2021.csv), which contains 14,797 training, 1,850 validation, and 1,850 test images. In the order hand-raising, reading, and writing, the test counts are 1,005, 596, and 249 in this CSV and 998, 585, and 267 in the paper's confusion matrix.
+Follow the [SCB-ST-Dataset4 setup instructions](datasets/scb_st_dataset4/README.md) to use the [split manifest](splits/scb_st_dataset4_seed2021.csv), which contains 14,797 training, 1,850 validation, and 1,850 test images. The test set contains 998 hand-raising, 585 reading, and 267 writing images.
 
-The headline accuracies come from the original test logs. The archived training scripts used seed 2021 and two successive PyTorch `random_split` calls, first to select training images and then to divide the remainder into test and validation sets. The committed CSVs define the public runs. The exact image membership of the original runs is still being verified.
+The manifests were reconstructed from copies of the datasets downloaded from the experiment server using the archived procedure. With seed 2021, the first PyTorch `random_split` call selects the training set and the second divides the remainder into test and validation sets. Both manifests match the test class counts reported in the paper. Use the committed CSVs for the released assignments. The headline accuracies come from the original server test logs.
 
 ## Train the ablation models
 

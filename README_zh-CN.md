@@ -38,13 +38,13 @@ pip install -r requirements.txt
 
 ### SBRC
 
-SBRC 数据位于 `datasets/sbrc`，共 4,858 张、6 个类别。[公开划分清单](datasets/sbrc/splits.csv)包含 3,886 张训练图像、486 张验证图像和 486 张测试图像。按 Listening、Lowering Head、Others、Touching Face、Using Phone、Whispering 的顺序，CSV 的测试类别数为 102、217、63、53、12、39，论文混淆矩阵的对应类别数为 90、228、75、48、12、33。公开使用前请阅读[数据集说明](datasets/sbrc/DATASET_CARD.md)和[数据许可](datasets/sbrc/DATA_LICENSE.md)。
+SBRC 数据位于 `datasets/sbrc`，共 4,858 张、6 个类别。[划分清单](datasets/sbrc/splits.csv)包含 3,886 张训练图像、486 张验证图像和 486 张测试图像。按 Listening、Lowering Head、Others、Touching Face、Using Phone、Whispering 的顺序，测试样本数为 90、228、75、48、12、33。公开使用前请阅读[数据集说明](datasets/sbrc/DATASET_CARD.md)和[数据许可](datasets/sbrc/DATA_LICENSE.md)。
 
 ### SCB-ST-Dataset4
 
-SCB-ST-Dataset4 属于第三方数据，本仓库不重新分发其图片。请从[官方 SCB 数据集仓库](https://github.com/Whiffe/SCB-dataset)下载，并按照[数据准备说明](datasets/scb_st_dataset4/README.md)放置数据。[公开划分清单](splits/scb_st_dataset4_seed2021.csv)包含 14,797 张训练图像、1,850 张验证图像和 1,850 张测试图像。按 hand-raising、reading、writing 的顺序，CSV 的测试类别数为 1,005、596、249，论文混淆矩阵的对应类别数为 998、585、267。
+SCB-ST-Dataset4 属于第三方数据，本仓库不重新分发其图片。请从[官方 SCB 数据集仓库](https://github.com/Whiffe/SCB-dataset)下载，并按照[数据准备说明](datasets/scb_st_dataset4/README.md)放置数据。[划分清单](splits/scb_st_dataset4_seed2021.csv)包含 14,797 张训练图像、1,850 张验证图像和 1,850 张测试图像。测试集包含 998 张 hand-raising、585 张 reading、267 张 writing 图像。
 
-上述准确率来自原实验测试日志。原训练脚本以 2021 为随机种子，先用 PyTorch `random_split` 切出训练集，再把余下图像分成测试集和验证集。仓库中的 CSV 用于当前公开实验，原实验的逐图名单仍在核对。
+这两份清单基于从实验服务器下载的数据，按原训练脚本恢复。脚本以 2021 为随机种子，先用 PyTorch `random_split` 切出训练集，再把余下图像分成测试集和验证集。两份清单的测试类别数均与论文一致，发布版实验以仓库中的 CSV 为准。上述准确率来自原服务器的测试日志。
 
 ## 常用命令
 

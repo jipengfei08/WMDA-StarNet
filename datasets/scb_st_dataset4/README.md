@@ -24,11 +24,11 @@ datasets/scb_st_dataset4/
     └── writing/
 ```
 
-The original download contains 18,497 images. The committed manifest assigns
-14,797 training, 1,850 validation, and 1,850 test images for the public runs.
-Use the `split` column for the experimental assignment. The directory names in
-`relative_path` locate the downloaded files. The paper's historical test set
-has different per-class counts, as described in the [main README](../../README.md).
+The committed manifest assigns 14,797 training, 1,850 validation, and 1,850
+test images. The test counts match the paper: 998 hand-raising, 585 reading,
+and 267 writing images. The `split` column gives the experimental assignment,
+and `relative_path` locates each image in the downloaded dataset. See the
+[main README](../../README.md) for the split procedure.
 
 If your downloaded release uses different filenames, generate a manifest for
 that copy with:
