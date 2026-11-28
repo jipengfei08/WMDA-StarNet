@@ -13,7 +13,7 @@ The repository contains the four ablation architectures, the attention/wavelet/m
 
 ## Highlights
 
-- Paper-reported validation accuracy: **84.77% on SBRC** and **80.11% on SCB-ST-Dataset4**.
+- Paper-reported test accuracy: **84.77% on SBRC (412/486)** and **80.11% on SCB-ST-Dataset4 (1,482/1,850)**.
 - Paper-reported WMDA-StarNet complexity: approximately **1.43 M parameters** and **0.23 GFLOPs**.
 - Reproducible configuration shared by every public experiment entry.
 - Separate timestamped output directories prevent checkpoints and logs from being overwritten.
@@ -72,7 +72,7 @@ The Student Behavior in Real-Class (SBRC) dataset is included under `datasets/sb
 5. Using Phone
 6. Whispering
 
-The committed `datasets/sbrc/splits.csv` fixes the paper split at 3,886 training, 486 validation and 486 test images. Read the [SBRC dataset card](datasets/sbrc/DATASET_CARD.md) and [data license](datasets/sbrc/DATA_LICENSE.md) before reuse.
+The [public SBRC split manifest](datasets/sbrc/splits.csv) contains 3,886 training, 486 validation, and 486 test images. In the class order above, the test counts are 102, 217, 63, 53, 12, and 39 in this CSV and 90, 228, 75, 48, 12, and 33 in the paper's confusion matrix. Read the [SBRC dataset card](datasets/sbrc/DATASET_CARD.md) and [data license](datasets/sbrc/DATA_LICENSE.md) before reuse.
 
 ### SCB-ST-Dataset4
 
@@ -82,7 +82,9 @@ SCB-ST-Dataset4 is a third-party dataset and its images are intentionally not re
 datasets/scb_st_dataset4/
 ```
 
-Detailed layout instructions are in [`datasets/scb_st_dataset4/README.md`](datasets/scb_st_dataset4/README.md). The committed `splits/scb_st_dataset4_seed2021.csv` fixes the paper split at 14,797/1,850/1,850.
+Follow the [SCB-ST-Dataset4 setup instructions](datasets/scb_st_dataset4/README.md) to use the [public split manifest](splits/scb_st_dataset4_seed2021.csv), which contains 14,797 training, 1,850 validation, and 1,850 test images. In the order hand-raising, reading, and writing, the test counts are 1,005, 596, and 249 in this CSV and 998, 585, and 267 in the paper's confusion matrix.
+
+The headline accuracies come from the original test logs. The archived training scripts used seed 2021 and two successive PyTorch `random_split` calls, first to select training images and then to divide the remainder into test and validation sets. The committed CSVs define the public runs. The exact image membership of the original runs is still being verified.
 
 ## Train the ablation models
 

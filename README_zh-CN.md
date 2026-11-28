@@ -9,7 +9,7 @@ WMDA-StarNet 在轻量级 StarNet 主干中依次加入两个互补模块：
 - **WCA（Wavelet Channel Attention）**：通过自适应跨通道交互和可学习 Morlet 小波激活重新标定通道响应；
 - **MSA（Multi-Scale Spatial Attention）**：使用 3 × 3、7 × 7 和空洞 3 × 3 深度可分离卷积分支，并通过可学习权重进行融合。
 
-论文报告的 WMDA-StarNet 验证集准确率为：SBRC **84.77%**、SCB-ST-Dataset4 **80.11%**；模型规模约为 **1.43 M 参数、0.23 GFLOPs**。
+论文报告的 WMDA-StarNet 测试集准确率为 SBRC **84.77%（412/486）**、SCB-ST-Dataset4 **80.11%（1,482/1,850）**。模型规模约为 **1.43 M 参数、0.23 GFLOPs**。
 
 ## 仓库包含的内容
 
@@ -38,11 +38,13 @@ pip install -r requirements.txt
 
 ### SBRC
 
-SBRC 数据位于 `datasets/sbrc`，共 4,858 张、6 个类别。`datasets/sbrc/splits.csv` 固定论文采用的 3,886/486/486 训练、验证、测试划分。公开使用前请阅读[数据集说明](datasets/sbrc/DATASET_CARD.md)和[数据许可](datasets/sbrc/DATA_LICENSE.md)。
+SBRC 数据位于 `datasets/sbrc`，共 4,858 张、6 个类别。[公开划分清单](datasets/sbrc/splits.csv)包含 3,886 张训练图像、486 张验证图像和 486 张测试图像。按 Listening、Lowering Head、Others、Touching Face、Using Phone、Whispering 的顺序，CSV 的测试类别数为 102、217、63、53、12、39，论文混淆矩阵的对应类别数为 90、228、75、48、12、33。公开使用前请阅读[数据集说明](datasets/sbrc/DATASET_CARD.md)和[数据许可](datasets/sbrc/DATA_LICENSE.md)。
 
 ### SCB-ST-Dataset4
 
-SCB-ST-Dataset4 属于第三方数据，本仓库不重新分发其图片。请从[官方 SCB 数据集仓库](https://github.com/Whiffe/SCB-dataset)下载，并按照 [`datasets/scb_st_dataset4/README.md`](datasets/scb_st_dataset4/README.md) 放置数据。`splits/scb_st_dataset4_seed2021.csv` 固定论文采用的 14,797/1,850/1,850 划分。
+SCB-ST-Dataset4 属于第三方数据，本仓库不重新分发其图片。请从[官方 SCB 数据集仓库](https://github.com/Whiffe/SCB-dataset)下载，并按照[数据准备说明](datasets/scb_st_dataset4/README.md)放置数据。[公开划分清单](splits/scb_st_dataset4_seed2021.csv)包含 14,797 张训练图像、1,850 张验证图像和 1,850 张测试图像。按 hand-raising、reading、writing 的顺序，CSV 的测试类别数为 1,005、596、249，论文混淆矩阵的对应类别数为 998、585、267。
+
+上述准确率来自原实验测试日志。原训练脚本以 2021 为随机种子，先用 PyTorch `random_split` 切出训练集，再把余下图像分成测试集和验证集。仓库中的 CSV 用于当前公开实验，原实验的逐图名单仍在核对。
 
 ## 常用命令
 
